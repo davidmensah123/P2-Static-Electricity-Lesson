@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Static Electricity & Electric Fields - Full Lesson</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+            scroll-behavior: smooth;
+        }
+
+        .paper-piece {
+            transition: transform 0.3s ease-out;
+        }
+
+        .section-card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 1.5rem;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.05);
+            border: 1px border-slate-200;
+            margin-bottom: 3rem;
+        }
+
+        .field-btn {
+            transition: all 0.2s;
+        }
+
+        .field-btn:active {
+            transform: scale(0.95);
+        }
+
+        @keyframes orbit {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .electron-orbiting {
+            animation: orbit var(--speed) linear infinite;
+            transform-origin: 50% 50%;
+        }
+
+        .input-correct { border-color: #22c55e !important; background-color: #f0fdf4 !important; }
+        .input-incorrect { border-color: #ef4444 !important; background-color: #fef2f2 !important; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 pb-20">
+
+    <!-- Sticky Navigation -->
+    <header class="bg-white/80 backdrop-blur-md border-b sticky top-0 z-50">
+        <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+            <h1 class="font-bold text-xl text-indigo-600 flex items-center gap-2">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-zap"><path d="M4 14.71 12 3v9.29L20 10.71 12 22v-9.29L4 14.71Z"/></svg>
+                Electric Field & Static Electricity
+            </h1>
+            <nav class="hidden md:flex gap-4">
+                <a href="#intro" class="text-xs font-medium text-slate-600 hover:text-indigo-600">Intro</a>
+                <a href="#fields" class="text-xs font-medium text-slate-600 hover:text-indigo-600">Fields</a>
+                <a href="#progress" class="text-xs font-medium text-slate-600 hover:text-indigo-600">Check 1</a>
+                <a href="#atoms" class="text-xs font-medium text-slate-600 hover:text-indigo-600">Atoms</a>
+                <a href="#friction" class="text-xs font-medium text-slate-600 hover:text-indigo-600">Friction</a>
+                <a href="#progress2" class="text-xs font-medium text-slate-600 hover:text-indigo-600">Check 2</a>
+                <a href="#induction" class="text-xs font-medium text-slate-600 hover:text-indigo-600">Induction</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="max-w-4xl mx-auto px-6 py-12">
+
+        <!-- 1. STARTER & OBJECTIVES -->
+        <section id="intro" class="space-y-8 mb-16">
+            <div class="bg-indigo-600 rounded-3xl p-10 text-white shadow-xl flex flex-col md:flex-row items-center gap-10">
+                <div class="flex-1">
+                    <h2 class="text-5xl font-extrabold mt-3 leading-tight">Electric Field & Static Electricity</h2>
+                    <p class="mt-4 text-indigo-100 text-lg opacity-90">Discover the forces that rule the world of small particles.</p>
+                </div>
+                <div class="relative w-40 h-40">
+                   <svg viewBox="0 0 100 100" class="w-full h-full fill-white/20 animate-[spin_10s_linear_infinite]">
+                        <circle cx="50" cy="50" r="45" stroke="white" stroke-dasharray="10 5" fill="none" stroke-width="2" />
+                   </svg>
+                   <div class="absolute inset-0 flex items-center justify-center">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="animate-pulse"><path d="M12 2v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="M2 12h2"/><path d="m4.93 19.07 1.41-1.41"/><path d="M12 20v2"/><path d="m19.07 19.07-1.41-1.41"/><path d="M20 12h2"/><path d="m19.07 4.93-1.41 1.41"/><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8Z"/></svg>
+                   </div>
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-6">
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-200">
+                    <h3 class="font-bold text-xl mb-4 text-indigo-700">Learning Objectives</h3>
+                    <ul class="space-y-4 text-slate-600">
+                        <li class="flex items-start gap-3">
+                            <div class="w-5 h-5 rounded-full bg-indigo-100 flex items-center justify-center shrink-0 mt-0.5">
+                                <div class="w-2 h-2 bg-indigo-600 rounded-full"></div>
+                            </div>
+                            Describe the electric field around a charge.
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <div class="w-5 h-5 rounded-full bg-indigo-100 flex items-center justify-center shrink-0 mt-0.5">
+                                <div class="w-2 h-2 bg-indigo-600 rounded-full"></div>
+                            </div>
+                            Understand interactions between charges.
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <div class="w-5 h-5 rounded-full bg-indigo-100 flex items-center justify-center shrink-0 mt-0.5">
+                                <div class="w-2 h-2 bg-indigo-600 rounded-full"></div>
+                            </div>
+                            Explain how static charge is created through friction.
+                        </li>
+                    </ul>
+                </div>
+                <div class="bg-slate-900 p-8 rounded-2xl shadow-lg text-slate-300">
+                    <h3 class="font-bold text-xl mb-4 text-white">Keywords</h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 px-3 py-1 rounded-lg text-sm">Electric field</span>
+                        <span class="bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 px-3 py-1 rounded-lg text-sm">Attract</span>
+                        <span class="bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 px-3 py-1 rounded-lg text-sm">Repel</span>
+                        <span class="bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 px-3 py-1 rounded-lg text-sm">Static electricity</span>
+                        <span class="bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 px-3 py-1 rounded-lg text-sm">Insulator</span>
+                        <span class="bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 px-3 py-1 rounded-lg text-sm">Friction</span>
+                        <span class="bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 px-3 py-1 rounded-lg text-sm">Induction</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. ELECTRIC FIELDS SECTION -->
+        <section id="fields" class="section-card">
+            <h2 class="text-3xl font-bold mb-6 flex items-center gap-3">
+                <div class="w-10 h-10 bg-blue-100 text-blue-600 rounded-lg flex items-center justify-center">1</div>
+                What is an Electric Field?
+            </h2>
+            
+            <div class="grid md:grid-cols-2 gap-10 items-center">
+                <div class="space-y-4 text-slate-600">
+                    <p class="text-lg leading-relaxed">
+                        An <strong>electric field</strong> is a region or an area around a charge when an electric force is felt.
+                    </p>
+                    <div class="bg-slate-50 p-4 rounded-xl space-y-3 text-sm">
+                        <p>💡 <strong>Rule 1:</strong> The direction of electric field is from <strong>Positive (+) to Negative (-)</strong> charge.</p>
+                        <p>💡 <strong>Rule 2:</strong> The strength of the electric field <strong>decreases</strong> as the distance from the charge increases.</p>
+                        <p>💡 <strong>Rule 3:</strong> Field lines represent the field; <strong>closer lines</strong> mean a stronger field.</p>
+                        <p>💡 <strong>Rule 4:</strong> The greater the <strong>number of field lines</strong> per unit area, the stronger the field.</p>
+                    </div>
+                </div>
+
+                <div class="bg-slate-900 rounded-2xl p-6 relative h-64 overflow-hidden border-4 border-slate-800 shadow-2xl">
+                    <svg viewBox="0 0 200 200" class="w-full h-full" id="field-svg"></svg>
+                    <div class="absolute bottom-4 left-0 right-0 flex justify-center gap-2">
+                        <button onclick="drawField('pos')" class="field-btn px-3 py-1.5 bg-blue-600 text-white text-[10px] rounded-full uppercase font-bold shadow-lg">Positive (+)</button>
+                        <button onclick="drawField('neg')" class="field-btn px-3 py-1.5 bg-red-600 text-white text-[10px] rounded-full uppercase font-bold shadow-lg">Negative (-)</button>
+                        <button onclick="drawField('both')" class="field-btn px-3 py-1.5 bg-indigo-600 text-white text-[10px] rounded-full uppercase font-bold shadow-lg">Interaction</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PROGRESS CHECK SECTION -->
+        <section id="progress" class="section-card bg-indigo-50 border-indigo-200 border">
+            <h2 class="text-3xl font-bold mb-6 flex items-center gap-3">
+                <div class="w-10 h-10 bg-indigo-600 text-white rounded-lg flex items-center justify-center">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                </div>
+                Progress Check 1
+            </h2>
+            
+            <div class="space-y-8">
+                <div>
+                    <p class="font-bold text-slate-700 mb-2">1. Complete the definition: "An electric field is a..."</p>
+                    <div class="flex items-center gap-2">
+                        <input type="text" id="check-q1" class="w-48 p-2 border rounded shadow-sm focus:ring-2 focus:ring-indigo-500 outline-none" placeholder="Enter word...">
+                        <span class="text-slate-600 text-sm">or an area around a charge when an electric force is felt.</span>
+                    </div>
+                </div>
+
+                <div>
+                    <p class="font-bold text-slate-700 mb-2">2. What happens between:</p>
+                    <div class="space-y-4 ml-4">
+                        <div class="flex items-center gap-3">
+                            <span class="text-sm text-slate-600">i. A positive and a negative charge:</span>
+                            <select id="check-q2" class="p-2 border rounded shadow-sm outline-none">
+                                <option value="">Select...</option>
+                                <option value="attract">Attract</option>
+                                <option value="repel">Repel</option>
+                                <option value="no-effect">No effect</option>
+                            </select>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <span class="text-sm text-slate-600">ii. Two positive charges:</span>
+                            <select id="check-q3" class="p-2 border rounded shadow-sm outline-none">
+                                <option value="">Select...</option>
+                                <option value="attract">Attract</option>
+                                <option value="repel">Repel</option>
+                                <option value="no-effect">No effect</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <p class="font-bold text-slate-700 mb-2">3. What is the direction of an electric field?</p>
+                    <div class="flex items-center gap-2">
+                        <span class="text-sm">From</span>
+                        <input type="text" id="check-q4-a" class="w-32 p-2 border rounded shadow-sm outline-none" placeholder="Charge A">
+                        <span class="text-sm">to</span>
+                        <input type="text" id="check-q4-b" class="w-32 p-2 border rounded shadow-sm outline-none" placeholder="Charge B">
+                    </div>
+                </div>
+
+                <div class="pt-4 flex flex-col items-center">
+                    <button onclick="checkProgressTask()" class="bg-indigo-600 text-white px-10 py-3 rounded-xl font-bold hover:bg-indigo-700 transition-all shadow-lg active:scale-95">Check Answers</button>
+                    <div id="progress-feedback" class="mt-4 hidden font-bold text-sm"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. ATOMIC SOURCE SECTION -->
+        <section id="atoms" class="section-card">
+            <h2 class="text-3xl font-bold mb-6 flex items-center gap-3">
+                <div class="w-10 h-10 bg-indigo-100 text-indigo-600 rounded-lg flex items-center justify-center">2</div>
+                The Source: Atoms
+            </h2>
+            
+            <div class="bg-indigo-50/50 p-8 rounded-2xl border border-indigo-100">
+                <div class="grid md:grid-cols-2 gap-8 items-center">
+                    <div>
+                        <h4 class="font-bold text-indigo-900 mb-2">Composition of Matter:</h4>
+                        <ul class="space-y-4 text-slate-700">
+                            <li><strong>Nucleus:</strong> Contains positive <span class="text-blue-600 font-bold">protons</span> and neutral neutrons.</li>
+                            <li><strong>Energy Levels:</strong> Shells containing negative <span class="text-red-500 font-bold">electrons</span>.</li>
+                            <li><strong>Neutral state:</strong> Protons = Electrons (Zero net charge).</li>
+                        </ul>
+                    </div>
+                    <!-- Atomic Illustration (5 Protons, 5 Electrons) -->
+                    <div class="flex justify-center bg-white rounded-xl p-4 border border-indigo-100 shadow-inner">
+                        <svg viewBox="0 0 100 100" class="w-48 h-48">
+                            <!-- Shells/Orbits -->
+                            <circle cx="50" cy="50" r="40" fill="none" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="2 2" />
+                            <circle cx="50" cy="50" r="22" fill="none" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="2 2" />
+                            
+                            <!-- Clustered Nucleus -->
+                            <g id="nucleus">
+                                <circle cx="50" cy="50" r="4.5" fill="#94a3b8" stroke="#475569" stroke-width="0.3" />
+                                <circle cx="54" cy="48" r="4.5" fill="#94a3b8" stroke="#475569" stroke-width="0.3" />
+                                <circle cx="46" cy="48" r="4.5" fill="#94a3b8" stroke="#475569" stroke-width="0.3" />
+                                <circle cx="52" cy="54" r="4.5" fill="#94a3b8" stroke="#475569" stroke-width="0.3" />
+                                <circle cx="48" cy="54" r="4.5" fill="#94a3b8" stroke="#475569" stroke-width="0.3" />
+                                <circle cx="50" cy="53" r="4.5" fill="#2563eb" stroke="#1e3a8a" stroke-width="0.3" />
+                                <text x="50" y="54.5" text-anchor="middle" fill="white" font-size="5" font-weight="bold">+</text>
+                                <circle cx="46" cy="52" r="4.5" fill="#2563eb" stroke="#1e3a8a" stroke-width="0.3" />
+                                <text x="46" y="53.5" text-anchor="middle" fill="white" font-size="5" font-weight="bold">+</text>
+                                <circle cx="54" cy="52" r="4.5" fill="#2563eb" stroke="#1e3a8a" stroke-width="0.3" />
+                                <text x="54" y="53.5" text-anchor="middle" fill="white" font-size="5" font-weight="bold">+</text>
+                                <circle cx="50" cy="46" r="4.5" fill="#2563eb" stroke="#1e3a8a" stroke-width="0.3" />
+                                <text x="50" y="47.5" text-anchor="middle" fill="white" font-size="5" font-weight="bold">+</text>
+                                <circle cx="48" cy="48" r="4.5" fill="#2563eb" stroke="#1e3a8a" stroke-width="0.3" />
+                                <text x="48" y="49.5" text-anchor="middle" fill="white" font-size="5" font-weight="bold">+</text>
+                            </g>
+
+                            <!-- Orbiting Electrons -->
+                            <g class="electron-orbiting" style="--speed: 3s; animation-delay: 0s;"><circle cx="50" cy="28" r="3.5" fill="#ef4444" stroke="#991b1b" stroke-width="0.5" /><text x="50" y="29.5" text-anchor="middle" fill="white" font-size="4.5" font-weight="bold">-</text></g>
+                            <g class="electron-orbiting" style="--speed: 3s; animation-delay: -1.5s;"><circle cx="50" cy="28" r="3.5" fill="#ef4444" stroke="#991b1b" stroke-width="0.5" /><text x="50" y="29.5" text-anchor="middle" fill="white" font-size="4.5" font-weight="bold">-</text></g>
+                            <g class="electron-orbiting" style="--speed: 8s; animation-delay: 0s;"><circle cx="50" cy="10" r="3.5" fill="#ef4444" stroke="#991b1b" stroke-width="0.5" /><text x="50" y="11.5" text-anchor="middle" fill="white" font-size="4.5" font-weight="bold">-</text></g>
+                            <g class="electron-orbiting" style="--speed: 8s; animation-delay: -2.66s;"><circle cx="50" cy="10" r="3.5" fill="#ef4444" stroke="#991b1b" stroke-width="0.5" /><text x="50" y="11.5" text-anchor="middle" fill="white" font-size="4.5" font-weight="bold">-</text></g>
+                            <g class="electron-orbiting" style="--speed: 8s; animation-delay: -5.33s;"><circle cx="50" cy="10" r="3.5" fill="#ef4444" stroke="#991b1b" stroke-width="0.5" /><text x="50" y="11.5" text-anchor="middle" fill="white" font-size="4.5" font-weight="bold">-</text></g>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. STATIC CHARGE SIMULATION -->
+        <section id="friction" class="section-card">
+            <h2 class="text-3xl font-bold mb-6 flex items-center gap-3">
+                <div class="w-10 h-10 bg-amber-100 text-amber-600 rounded-lg flex items-center justify-center">3</div>
+                Friction & Static Charge
+            </h2>
+            
+            <p class="text-slate-600 mb-8">
+                Static means <strong>not moving</strong>. When two <strong>insulators</strong> rub together, electrons move from one to the other.
+            </p>
+
+            <div class="relative bg-slate-100 rounded-3xl p-10 h-80 flex flex-col items-center justify-center overflow-hidden border-2 border-slate-200">
+                <div id="sim-message" class="absolute top-6 bg-white px-6 py-2 rounded-full shadow-lg text-sm font-bold text-indigo-600 z-10 border border-indigo-50">
+                    Interact: Rub the silk cloth on the rod!
+                </div>
+
+                <div class="relative w-full flex items-center justify-center">
+                    <div id="rod" class="w-72 h-10 bg-blue-50 border-2 border-blue-200 rounded-full relative z-0 flex items-center justify-around px-4 transition-colors duration-300">
+                        <div class="rod-charges absolute inset-0 flex justify-around items-center opacity-10">
+                            <span class="text-blue-800 font-bold text-xl">+</span>
+                            <span class="text-blue-800 font-bold text-xl">+</span>
+                            <span class="text-blue-800 font-bold text-xl">+</span>
+                            <span class="text-blue-800 font-bold text-xl">+</span>
+                        </div>
+                    </div>
+                    <div id="cloth" class="absolute left-0 w-24 h-24 bg-red-400/90 rounded-2xl shadow-xl cursor-grab active:cursor-grabbing z-20 flex flex-wrap items-center justify-center p-3 backdrop-blur-sm border-2 border-white/50" style="transform: translate(0, 0);">
+                        <div class="cloth-charges grid grid-cols-2 gap-1 text-white font-bold text-sm">
+                            <span>-</span><span>-</span><span>-</span><span>-</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="absolute bottom-6 flex gap-6 w-full px-10">
+                    <div class="flex-1 bg-white/80 p-3 rounded-xl shadow-sm">
+                        <div class="text-[10px] uppercase font-black text-slate-400 tracking-tighter">Rod (Insulator A)</div>
+                        <div id="rod-status" class="text-xs font-bold text-slate-500">Neutral</div>
+                    </div>
+                    <div class="flex-1 bg-white/80 p-3 rounded-xl shadow-sm">
+                        <div class="text-[10px] uppercase font-black text-slate-400 tracking-tighter">Cloth (Insulator B)</div>
+                        <div id="cloth-status" class="text-xs font-bold text-slate-500">Neutral</div>
+                    </div>
+                    <button onclick="resetSim()" class="bg-slate-800 text-white px-5 py-2 rounded-xl text-xs font-bold shadow-lg hover:bg-slate-700 transition-all">Reset</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- PROGRESS CHECK 2 SECTION -->
+        <section id="progress2" class="section-card bg-amber-50 border-amber-200 border">
+            <h2 class="text-3xl font-bold mb-6 flex items-center gap-3">
+                <div class="w-10 h-10 bg-amber-600 text-white rounded-lg flex items-center justify-center">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                </div>
+                Progress Check 2
+            </h2>
+            
+            <div class="space-y-8">
+                <div>
+                    <p class="font-bold text-slate-700 mb-2">1. What is static electricity?</p>
+                    <input type="text" id="p2-q1" class="w-full p-2 border rounded shadow-sm outline-none" placeholder="Answer here...">
+                    <p class="text-[10px] text-slate-500 mt-1">Tip: Think about moving vs stationary charge.</p>
+                </div>
+
+                <div>
+                    <p class="font-bold text-slate-700 mb-2">2. Why is static electricity called "static"?</p>
+                    <input type="text" id="p2-q2" class="w-full p-2 border rounded shadow-sm outline-none" placeholder="Answer here...">
+                </div>
+
+                <div>
+                    <p class="font-bold text-slate-700 mb-2">3. Static electricity is created on which material?</p>
+                    <div class="flex flex-col gap-3">
+                        <div class="flex items-center gap-3">
+                            <span class="text-sm">Type:</span>
+                            <select id="p2-q3-a" class="p-2 border rounded shadow-sm outline-none">
+                                <option value="">Select...</option>
+                                <option value="conductor">Conductor</option>
+                                <option value="insulator">Insulator</option>
+                            </select>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <span class="text-sm">Why? Because charges cannot...</span>
+                            <input type="text" id="p2-q3-b" class="w-48 p-2 border rounded shadow-sm outline-none" placeholder="e.g. flow away">
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <p class="font-bold text-slate-700 mb-2">4. Creation of static charge:</p>
+                    <p class="text-sm text-slate-600 mb-2">When a plastic rod is rubbed with a silk cloth, <span class="font-bold text-indigo-600">friction</span> occurs. This causes the transfer of:</p>
+                    <select id="p2-q4" class="p-2 border rounded shadow-sm outline-none">
+                        <option value="">Select particle...</option>
+                        <option value="protons">Protons</option>
+                        <option value="neutrons">Neutrons</option>
+                        <option value="electrons">Electrons</option>
+                    </select>
+                </div>
+
+                <div class="pt-4 flex flex-col items-center">
+                    <button onclick="checkProgressTask2()" class="bg-amber-600 text-white px-10 py-3 rounded-xl font-bold hover:bg-amber-700 transition-all shadow-lg active:scale-95">Check Progress 2</button>
+                    <div id="p2-feedback" class="mt-4 hidden font-bold text-sm"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. INDUCTION SECTION -->
+        <section id="induction" class="section-card">
+            <h2 class="text-3xl font-bold mb-6 flex items-center gap-3">
+                <div class="w-10 h-10 bg-teal-100 text-teal-600 rounded-lg flex items-center justify-center">4</div>
+                Charge Induction
+            </h2>
+            
+            <p class="text-slate-600 mb-8 text-lg">
+                Even without touching, a charged rod can <strong>induce</strong> a temporary charge in nearby objects like paper.
+            </p>
+
+            <div class="bg-slate-900 rounded-3xl p-10 flex flex-col md:flex-row items-center gap-12 border-b-8 border-indigo-900">
+                <div id="induction-rod" class="w-64 h-10 bg-blue-200/90 border-2 border-blue-400 rounded-full flex justify-around items-center px-6 shadow-[0_0_20px_rgba(59,130,246,0.3)] text-blue-900 font-black text-xl">
+                    <span>+</span><span>+</span><span>+</span><span>+</span>
+                </div>
+                
+                <div id="paper-box" class="relative w-full max-sm h-48 bg-slate-800 rounded-2xl border border-slate-700 flex flex-wrap gap-4 p-8 justify-center items-end overflow-hidden">
+                    <div class="paper-piece w-10 h-6 bg-yellow-100 border border-yellow-300 shadow-lg rounded-sm transform rotate-3"></div>
+                    <div class="paper-piece w-8 h-8 bg-yellow-100 border border-yellow-300 shadow-lg rounded-sm transform -rotate-12"></div>
+                    <div class="paper-piece w-12 h-4 bg-yellow-100 border border-yellow-300 shadow-lg rounded-sm transform rotate-45"></div>
+                    <div class="paper-piece w-6 h-6 bg-yellow-100 border border-yellow-300 shadow-lg rounded-sm transform rotate-6"></div>
+                    <div class="absolute top-2 left-0 right-0 flex justify-center gap-1 opacity-0 transition-opacity duration-500" id="induced-negative">
+                        <span class="text-red-400 font-bold text-xs">-</span>
+                        <span class="text-red-400 font-bold text-xs">-</span>
+                        <span class="text-red-400 font-bold text-xs">-</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-8 grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="p-4 rounded-xl bg-white border border-slate-100 shadow-sm text-sm">
+                    <span class="font-bold text-indigo-600 block mb-1">Step 1</span>
+                    The positive rod pulls negative electrons in the paper to the top.
+                </div>
+                <div class="p-4 rounded-xl bg-white border border-slate-100 shadow-sm text-sm">
+                    <span class="font-bold text-indigo-600 block mb-1">Step 2</span>
+                    The top of the paper becomes negatively charged.
+                </div>
+                <div class="p-4 rounded-xl bg-white border border-slate-100 shadow-sm text-sm">
+                    <span class="font-bold text-indigo-600 block mb-1">Step 3</span>
+                    Opposites attract: Paper "jumps" to the rod!
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-white border-t py-12">
+        <div class="max-w-4xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-6">
+            <div class="flex items-center gap-2">
+                <div class="w-8 h-8 bg-indigo-600 rounded flex items-center justify-center text-white font-bold">S</div>
+                <span class="font-bold text-slate-600 tracking-tight">Stematrix Physics</span>
+            </div>
+            <p class="text-slate-400 text-sm">Educational Module L9: Static Electricity & Fields</p>
+        </div>
+    </footer>
+
+    <script>
+        function drawField(type) {
+            const svg = document.getElementById('field-svg');
+            svg.innerHTML = '';
+            const center = 100;
+            if (type === 'pos' || type === 'neg') {
+                const color = type === 'pos' ? '#3b82f6' : '#ef4444';
+                const char = type === 'pos' ? '+' : '-';
+                for (let i = 0; i < 8; i++) {
+                    const angle = (i * 45) * Math.PI / 180;
+                    const rInner = 15;
+                    const rOuter = 80;
+                    const line = document.createElementNS("http://www.w3.org/2000/svg", "line");
+                    line.setAttribute("x1", center + rInner * Math.cos(angle));
+                    line.setAttribute("y1", center + rInner * Math.sin(angle));
+                    line.setAttribute("x2", center + rOuter * Math.cos(angle));
+                    line.setAttribute("y2", center + rOuter * Math.sin(angle));
+                    line.setAttribute("stroke", color);
+                    line.setAttribute("stroke-width", "2");
+                    svg.appendChild(line);
+                    const arrowDist = type === 'pos' ? rOuter - 5 : rInner + 10;
+                    const rotation = type === 'pos' ? (i * 45) : (i * 45) + 180;
+                    const arrow = document.createElementNS("http://www.w3.org/2000/svg", "path");
+                    arrow.setAttribute("d", "M -4 -4 L 0 0 L -4 4");
+                    arrow.setAttribute("fill", "none");
+                    arrow.setAttribute("stroke", color);
+                    arrow.setAttribute("stroke-width", "2");
+                    arrow.setAttribute("transform", `translate(${center + arrowDist * Math.cos(angle)},${center + arrowDist * Math.sin(angle)}) rotate(${rotation})`);
+                    svg.appendChild(arrow);
+                }
+                const circle = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+                circle.setAttribute("cx", center); circle.setAttribute("cy", center); circle.setAttribute("r", "12");
+                circle.setAttribute("fill", color); svg.appendChild(circle);
+                const txt = document.createElementNS("http://www.w3.org/2000/svg", "text");
+                txt.setAttribute("x", center); txt.setAttribute("y", center + 5);
+                txt.setAttribute("text-anchor", "middle"); txt.setAttribute("fill", "white");
+                txt.setAttribute("font-weight", "bold"); txt.textContent = char;
+                svg.appendChild(txt);
+            } else {
+                const c1 = { x: 60, y: 100 }; const c2 = { x: 140, y: 100 };
+                for(let i = -2; i <= 2; i++){
+                    const p = document.createElementNS("http://www.w3.org/2000/svg", "path");
+                    const curve = i * 40;
+                    p.setAttribute("d", `M ${c1.x} ${c1.y} Q 100 ${100 + curve} ${c2.x} ${c2.y}`);
+                    p.setAttribute("fill", "none"); p.setAttribute("stroke", "white");
+                    p.setAttribute("stroke-width", "1"); p.setAttribute("stroke-dasharray", "4");
+                    svg.appendChild(p);
+                    const arrowX = 100;
+                    const arrowY = 100 + curve;
+                    const arrow = document.createElementNS("http://www.w3.org/2000/svg", "path");
+                    arrow.setAttribute("d", "M -4 -4 L 0 0 L -4 4");
+                    arrow.setAttribute("fill", "none");
+                    arrow.setAttribute("stroke", "white");
+                    arrow.setAttribute("stroke-width", "1");
+                    arrow.setAttribute("transform", `translate(${arrowX},${arrowY})`);
+                    svg.appendChild(arrow);
+                }
+                [ {c: c1, color: '#3b82f6', t: '+'}, {c: c2, color: '#ef4444', t: '-'} ].forEach(item => {
+                    const circle = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+                    circle.setAttribute("cx", item.c.x); circle.setAttribute("cy", item.c.y); circle.setAttribute("r", "10");
+                    circle.setAttribute("fill", item.color); svg.appendChild(circle);
+                    const txt = document.createElementNS("http://www.w3.org/2000/svg", "text");
+                    txt.setAttribute("x", item.c.x); txt.setAttribute("y", item.c.y + 4);
+                    txt.setAttribute("text-anchor", "middle"); txt.setAttribute("fill", "white");
+                    txt.setAttribute("font-size", "12"); txt.textContent = item.t; svg.appendChild(txt);
+                });
+            }
+        }
+
+        function checkProgressTask() {
+            const feedback = document.getElementById('progress-feedback');
+            const q1 = document.getElementById('check-q1');
+            const q2 = document.getElementById('check-q2');
+            const q3 = document.getElementById('check-q3');
+            const q4a = document.getElementById('check-q4-a');
+            const q4b = document.getElementById('check-q4-b');
+            let score = 0;
+            const answers = {
+                q1: q1.value.toLowerCase().trim() === 'region',
+                q2: q2.value === 'attract',
+                q3: q3.value === 'repel',
+                q4: q4a.value.toLowerCase().trim() === 'positive' && q4b.value.toLowerCase().trim() === 'negative'
+            };
+            [q1, q2, q3, q4a, q4b].forEach(el => el.classList.remove('input-correct', 'input-incorrect'));
+            if(answers.q1) { q1.classList.add('input-correct'); score++; } else q1.classList.add('input-incorrect');
+            if(answers.q2) { q2.classList.add('input-correct'); score++; } else q2.classList.add('input-incorrect');
+            if(answers.q3) { q3.classList.add('input-correct'); score++; } else q3.classList.add('input-incorrect');
+            if(answers.q4) { q4a.classList.add('input-correct'); q4b.classList.add('input-correct'); score++; } 
+            else { q4a.classList.add('input-incorrect'); q4b.classList.add('input-incorrect'); }
+            feedback.classList.remove('hidden', 'text-green-600', 'text-red-600');
+            if(score === 4) { feedback.innerText = "Excellent! All answers are correct."; feedback.classList.add('text-green-600'); }
+            else { feedback.innerText = `You got ${score}/4. Try correcting the highlighted fields.`; feedback.classList.add('text-red-600'); }
+        }
+
+        function checkProgressTask2() {
+            const feedback = document.getElementById('p2-feedback');
+            const q1 = document.getElementById('p2-q1');
+            const q2 = document.getElementById('p2-q2');
+            const q3a = document.getElementById('p2-q3-a');
+            const q3b = document.getElementById('p2-q3-b');
+            const q4 = document.getElementById('p2-q4');
+            let score = 0;
+            const a1 = q1.value.toLowerCase();
+            const a2 = q2.value.toLowerCase();
+            const a3b = q3b.value.toLowerCase();
+            [q1, q2, q3a, q3b, q4].forEach(el => el.classList.remove('input-correct', 'input-incorrect'));
+            if(a1.includes('stationary') || a1.includes('not moving') || a1.includes('non-moving')) { q1.classList.add('input-correct'); score++; } else q1.classList.add('input-incorrect');
+            if(a2.includes('stay') || a2.includes('not flow') || a2.includes('stationary')) { q2.classList.add('input-correct'); score++; } else q2.classList.add('input-incorrect');
+            if(q3a.value === 'insulator') { q3a.classList.add('input-correct'); } else q3a.classList.add('input-incorrect');
+            if(a3b.includes('flow') || a3b.includes('move')) { q3b.classList.add('input-correct'); } else q3b.classList.add('input-incorrect');
+            if(q3a.value === 'insulator' && (a3b.includes('flow') || a3b.includes('move'))) score++;
+            if(q4.value === 'electrons') { q4.classList.add('input-correct'); score++; } else q4.classList.add('input-incorrect');
+            feedback.classList.remove('hidden', 'text-green-600', 'text-red-600');
+            if(score === 4) { feedback.innerText = "Correct! You understand the properties of static electricity."; feedback.classList.add('text-green-600'); }
+            else { feedback.innerText = `Score: ${score}/4. Check the highlighted questions.`; feedback.classList.add('text-red-600'); }
+        }
+
+        const cloth = document.getElementById('cloth');
+        const rod = document.getElementById('rod');
+        const rodCharges = document.querySelector('.rod-charges');
+        const rodStatus = document.getElementById('rod-status');
+        const clothStatus = document.getElementById('cloth-status');
+        let chargeValue = 0;
+        let isDragging = false;
+        let startX, startY;
+        cloth.addEventListener('mousedown', (e) => { isDragging = true; startX = e.clientX - cloth.offsetLeft; startY = e.clientY - cloth.offsetTop; });
+        window.addEventListener('mousemove', (e) => {
+            if (!isDragging) return;
+            const x = e.clientX - startX; const y = e.clientY - startY;
+            cloth.style.left = `${x}px`; cloth.style.top = `${y}px`;
+            const clothRect = cloth.getBoundingClientRect(); const rodRect = rod.getBoundingClientRect();
+            if (clothRect.right > rodRect.left && clothRect.left < rodRect.right && clothRect.bottom > rodRect.top && clothRect.top < rodRect.bottom) { rubbingAction(); }
+        });
+        window.addEventListener('mouseup', () => isDragging = false);
+        function rubbingAction() {
+            chargeValue += 0.4; if (chargeValue > 100) chargeValue = 100;
+            const opacity = 0.1 + (chargeValue / 100) * 0.9;
+            rodCharges.style.opacity = opacity; rod.style.backgroundColor = `rgba(191, 219, 254, ${opacity})`;
+            if (chargeValue > 5) {
+                rodStatus.innerText = "Positive Charged"; rodStatus.classList.add('text-blue-600');
+                clothStatus.innerText = "Negative Charged"; clothStatus.classList.add('text-red-500');
+                document.getElementById('sim-message').innerText = "Electrons are moving to the cloth!";
+                document.getElementById('induced-negative').style.opacity = (chargeValue / 100);
+            }
+            document.querySelectorAll('.paper-piece').forEach((p, idx) => { const move = (chargeValue / 100) * (60 + idx * 10); p.style.transform = `translateY(-${move}px) rotate(${idx * 15}deg)`; });
+        }
+        function resetSim() {
+            chargeValue = 0; rodCharges.style.opacity = 0.1; rod.style.backgroundColor = "";
+            cloth.style.left = "0px"; cloth.style.top = "0px";
+            rodStatus.innerText = "Neutral"; rodStatus.className = "text-xs font-bold text-slate-500";
+            clothStatus.innerText = "Neutral"; clothStatus.className = "text-xs font-bold text-slate-500";
+            document.getElementById('induced-negative').style.opacity = 0;
+            document.querySelectorAll('.paper-piece').forEach(p => p.style.transform = "");
+        }
+        window.onload = () => { drawField('pos'); };
+    </script>
+</body>
+</html>
